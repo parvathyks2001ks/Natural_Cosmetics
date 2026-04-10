@@ -1,0 +1,291 @@
+<%@page import="java.sql.ResultSet" %>
+<jsp:useBean class="DB.ConnectionClass" id="con"></jsp:useBean>
+<%
+    String usercount="", company="";
+    String sel="select count(user_id) as id from tbl_user";
+    ResultSet rs=con.selectCommand(sel);
+    rs.next();
+    usercount=rs.getString("id");
+    
+    String se="select count(company_id) as cid from tbl_company where company_status='1'";
+    ResultSet r=con.selectCommand(se);
+    r.next();
+    company=r.getString("cid");
+    
+   
+%>
+<!DOCTYPE html>
+<html lang="zxx">
+
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>Heavenliness</title>
+
+        <!-- <link rel="icon" href="img/favicon.png" type="image/png"> -->
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="../Template/Admin/css/bootstrap.min.css" />
+        <!-- themefy CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/themefy_icon/themify-icons.css" />
+        <!-- swiper slider CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/swiper_slider/css/swiper.min.css" />
+        <!-- select2 CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/select2/css/select2.min.css" />
+        <!-- select2 CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/niceselect/css/nice-select.css" />
+        <!-- owl carousel CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/owl_carousel/css/owl.carousel.css" />
+        <!-- gijgo css -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/gijgo/gijgo.min.css" />
+        <!-- font awesome CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/font_awesome/css/all.min.css" />
+        <link rel="stylesheet" href="../Template/Admin/vendors/tagsinput/tagsinput.css" />
+        <!-- datatable CSS -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/datatable/css/jquery.dataTables.min.css" />
+        <link rel="stylesheet" href="../Template/Admin/vendors/datatable/css/responsive.dataTables.min.css" />
+        <link rel="stylesheet" href="../Template/Admin/vendors/datatable/css/buttons.dataTables.min.css" />
+        <!-- text editor css -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/text_editor/summernote-bs4.css" />
+        <!-- morris css -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/morris/morris.css">
+        <!-- metarial icon css -->
+        <link rel="stylesheet" href="../Template/Admin/vendors/material_icon/material-icons.css" />
+
+        <!-- menu css  -->
+        <link rel="stylesheet" href="../Template/Admin/css/metisMenu.css">
+        <!-- style CSS -->
+        <link rel="stylesheet" href="../Template/Admin/css/style.css" />
+        <link rel="stylesheet" href="../Template/Admin/css/colors/default.css" id="colorSkinCSS">
+    </head>
+    <body class="crm_body_bg">
+
+
+
+        <!-- main content part here -->
+
+        <!-- sidebar  -->
+        <!-- sidebar part here -->
+        <nav class="sidebar">
+            <div class="logo d-flex justify-content-between">
+                <a href="index.html"><img src="img/logo.png" alt=""></a>
+                <div class="sidebar_close_icon d-lg-none">
+                    <i class="ti-close"></i>
+                </div>
+            </div>
+            <ul id="sidebar_menu">
+                <li class="side_menu_title">
+                    <span>Dashboard</span>
+                </li>
+                <li class="mm-active">
+                    <a  href="#"  aria-expanded="false">
+                        <img src="../Template/Admin/img/menu-icon/1.svg" alt="">
+                        <span>Dashboard</span>
+                    </a>
+                   
+                </li>
+                <li class="mm-active">
+                    <a  href="../Guest/Login.jsp"  aria-expanded="false">
+                        <img src="../Template/Admin/img/menu-icon/1.svg" alt="">
+                        <span>Logout</span>
+                    </a>
+                   
+                </li>
+                <li class="side_menu_title">
+                    <span>Applications</span>
+                </li>
+                <li class="">
+                    <a   class="has-arrow" href="#" aria-expanded="false">
+                        <img src="../Template/Admin/img/menu-icon/2.svg" alt="">
+                        <span>Basic Data</span>
+                    </a>
+                    <ul>
+                        <li><a href="District.jsp">District</a></li>
+                        <li><a href="Place.jsp">Place</a></li>
+                        <li><a href="Category.jsp">Category</a></li>
+                        <li><a href="Subcategory.jsp">Subcategory</a></li>                 
+                    </ul>
+                </li>
+                <li class="">
+                    <a   class="has-arrow" href="#" aria-expanded="false">
+                        <img src="../Template/Admin/img/menu-icon/2.svg" alt="">
+                        <span>Verification</span>
+                    </a>
+                    <ul>
+                        <li><a href="Newcompany.jsp">Newcompanylist</a></li>
+                        <li><a href="AcceptedCompanyList.jsp">AcceptedCompanyList</a></li>
+                        <li><a href="RejectedCompanyList.jsp">RejectedCompanyList</a></li>
+                    </ul>
+                </li>
+                 <li class="">
+                    <a   class="has-arrow" href="#" aria-expanded="false">
+                        <img src="../Template/Admin/img/menu-icon/2.svg" alt="">
+                        <span>Complaint& Feedback</span>
+                    </a>
+                    <ul>
+                        <li><a href="ViewComplaints.jsp">ViewComplaints</a></li>
+                        <li><a href="ViewFeedback.jsp">ViewFeedback</a></li>                       
+                    </ul>
+                </li>
+            </ul>
+
+        </nav>
+        <!-- sidebar part end -->
+        <!--/ sidebar  -->
+
+
+        <section class="main_content dashboard_part">
+            <!-- menu  -->
+           
+            <!--/ menu  -->
+            <div class="main_content_iner ">
+                <div class="container-fluid p-0">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12">
+                            <div class="single_element">
+                                <div class="quick_activity">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="quick_activity_wrap">
+                                                <div class="single_quick_activity d-flex">
+                                                    <div class="icon">
+                                                        <img src="../Template/Admin/img/icon/User_1.png" alt="">
+                                                    </div>
+                                                    <div class="count_content">
+                                                        <h3><span class="counter"><%=usercount%></span> </h3>
+                                                        <p>User</p>
+                                                    </div>
+                                                </div>
+                                                <div class="single_quick_activity d-flex">
+                                                    <div class="icon">
+                                                        <img src="../Template/Admin/img/icon/Company.png" alt="">
+                                                    </div>
+                                                    <div class="count_content">
+                                                        <h3><span class="counter"><%=company%></span> </h3>
+                                                        <p>Company</p>
+                                                    </div>
+                                                </div>
+                                          
+                                                </div>        
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-12">
+                            <div class="white_box card_height_100">
+                                <div class="box_header border_bottom_1px  ">
+                                    <div class="main-title">
+                                        <h3 class="mb_25">Company</h3>
+                                    </div>
+                                </div>
+                               
+                                <div class="staf_list_wrapper sraf_active owl-carousel">
+                                     <%
+                                String wo="select * from tbl_company where company_status='1'";
+                                ResultSet w=con.selectCommand(wo);
+                                while(w.next())
+                                {
+                                %>
+                                    <!-- single carousel  -->
+                                    <div class="single_staf">
+                                        <div class="staf_thumb">
+                                            <img src="../Assets/Files/CompanyImages/<%=w.getString("company_logo")%>" alt="">
+                                        </div>
+                                        <h4><%=w.getString("company_name")%></h4>
+                                        <p><%=w.getString("company_contact")%></p>
+                                        
+                                    </div>
+                                   
+                                     <%}%>
+                                     
+                                </div>
+                                  <div class="box_header border_bottom_1px  ">
+                                    <div class="main-title">
+                                        <h3 class="mb_25">User</h3>
+                                    </div>
+                                </div>
+                               
+                                <div class="staf_list_wrapper sraf_active owl-carousel">
+                                     <%
+                                String wodd="select * from tbl_user";
+                                ResultSet wdd=con.selectCommand(wodd);
+                                while(wdd.next())
+                                {
+                                %>
+                                    <!-- single carousel  -->
+                                    <div class="single_staf">
+                                        <div class="staf_thumb">
+                                            <img src="../Assets/Files/UserImages/<%=wdd.getString("user_photo")%>" alt="">
+                                        </div>
+                                        <h4><%=wdd.getString("user_name")%></h4>
+                                        <p><%=wdd.getString("user_contact")%></p>
+                                        
+                                    </div>
+                                   
+                                     <%}%>
+                              
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+        <!-- main content part end -->
+
+        <!-- footer  -->
+        <!-- jquery slim -->
+        <script src="../Template/Admin/js/jquery-3.4.1.min.js"></script>
+        <!-- popper js -->
+        <script src="../Template/Admin/js/popper.min.js"></script>
+        <!-- bootstarp js -->
+        <script src="../Template/Admin/js/bootstrap.min.js"></script>
+        <!-- sidebar menu  -->
+        <script src="../Template/Admin/js/metisMenu.js"></script>
+        <!-- waypoints js -->
+        <script src="../Template/Admin/vendors/count_up/jquery.waypoints.min.js"></script>
+        <!-- waypoints js -->
+        <script src="../Template/Admin/vendors/chartlist/Chart.min.js"></script>
+        <!-- counterup js -->
+        <script src="../Template/Admin/vendors/count_up/jquery.counterup.min.js"></script>
+        <!-- swiper slider js -->
+        <script src="../Template/Admin/vendors/swiper_slider/js/swiper.min.js"></script>
+        <!-- nice select -->
+        <script src="../Template/Admin/vendors/niceselect/js/jquery.nice-select.min.js"></script>
+        <!-- owl carousel -->
+        <script src="../Template/Admin/vendors/owl_carousel/js/owl.carousel.min.js"></script>
+        <!-- gijgo css -->
+        <script src="../Template/Admin/vendors/gijgo/gijgo.min.js"></script>
+        <!-- responsive table -->
+        <script src="../Template/Admin/vendors/datatable/js/jquery.dataTables.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/dataTables.responsive.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/dataTables.buttons.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/buttons.flash.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/jszip.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/pdfmake.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/vfs_fonts.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/buttons.html5.min.js"></script>
+        <script src="../Template/Admin/vendors/datatable/js/buttons.print.min.js"></script>
+
+        <script src="../Template/Admin/js/chart.min.js"></script>
+        <!-- progressbar js -->
+        <script src="../Template/Admin/vendors/progressbar/jquery.barfiller.js"></script>
+        <!-- tag input -->
+        <script src="../Template/Admin/vendors/tagsinput/tagsinput.js"></script>
+        <!-- text editor js -->
+        <script src="../Template/Admin/vendors/text_editor/summernote-bs4.js"></script>
+
+        <script src="../Template/Admin/vendors/apex_chart/apexcharts.js"></script>
+
+        <!-- custom js -->
+        <script src="../Template/Admin/js/custom.js"></script>
+
+        <script src="../Template/Admin/vendors/apex_chart/bar_active_1.js"></script>
+        <script src="../Template/Admin/vendors/apex_chart/apex_chart_list.js"></script>
+    </body>
+</html>
